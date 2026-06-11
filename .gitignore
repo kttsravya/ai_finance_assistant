@@ -1,0 +1,3 @@
+production_faiss_index/
+.venv/
+__pycache__/

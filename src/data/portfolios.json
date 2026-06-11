@@ -1,0 +1,28 @@
+{
+    "user_123": {
+        "risk_tolerance": "Balanced",
+        "holdings": [
+            "- Checking & Savings: $75,000 (Asset Class: Cash)",
+            "- Vanguard Bond ETF (BND): $36,250 (Asset Class: Fixed Income)",
+            "- South Bay Home Equity: $950,000 (Asset Class: Real Estate)",
+            "- Dell Inc. (DELL): $126,615 (Asset Class: Tech Equity)"
+        ],
+        "target_baseline": "40% Equity, 20% Bonds, 10% Cash, 30% Real Estate"
+    },
+    "user_789": {
+        "risk_tolerance": "Aggressive Growth",
+        "holdings": [
+            "- Cash Liquidity: $10,000 (Asset Class: Cash)",
+            "- Nvidia Corp. (NVDA): $250,000 (Asset Class: Tech Equity)",
+            "- Palantir Technologies (PLTR): $180,000 (Asset Class: Tech Equity)"
+        ],
+        "target_baseline": "80% Equity, 10% Bonds, 10% Cash, 0% Real Estate"
+    },
+    "user_999": {
+        "risk_tolerance": "Aggressive Growth",
+        "holdings": [
+            "- Cash Liquidity: $150,000 (Asset Class: Cash)"
+        ],
+        "target_baseline": "80% Equity, 10% Bonds, 10% Cash, 0% Real Estate"
+    }
+}

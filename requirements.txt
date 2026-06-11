@@ -1,0 +1,13 @@
+# Core RAG Frameworks
+langchain>=0.3.0
+langchain-openai>=0.2.0
+langchain-community>=0.3.0
+langchain-text-splitters>=0.3.0
+langchain-experimental>=0.3.0
+langgraph>=0.2.0
+yfinance>=0.2.0
+pydantic>=2.4.0
+python-dotenv>=1.0.0
+faiss-cpu>=1.8.0
+tenacity>=8.2.0
+streamlit>=1.1.0
