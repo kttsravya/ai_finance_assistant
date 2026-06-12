@@ -32,54 +32,49 @@ Managed via a centralized thread-safe singleton registry (`api_resilience_regist
 * **Tripped Boundary Behavior:** Instantly fast-fails incoming requests for that endpoint without making outbound network requests, immediately routing execution to an expired stale cache rescue loop or presenting a clean user notice banner.
 * **Cooldown Phase:** Enforces a 20-to-45-second cooldown block before transitioning back to `HALF_OPEN` for atomic recovery checks.
 
-------------------------------------------------------------------------------
+---
 
+## ▶️ Local Development
 
+### Standard Native Local Deployment
 
+1.  **Initialize virtual environment wrapper**
+    ```bash
+    python3 -m venv .venv
+    source .venv/bin/activate
+    ```
+2.  **Synchronize dependency requirements**
+    ```bash
+    pip install --upgrade pip
+    pip install -r requirements.txt
+    ```
+3.  **Boot application dashboard server**
+    ```bash
+    python -m streamlit run app_dashboard.py
+    ```
 
+### Containerized Production Deployment
 
-Run the application:
-# ===========
-<!-- Standard Native Local Deployment: -->
-# =============
-
-# 1. Initialize virtual environment wrapper
-python3 -m venv .venv
-source .venv/bin/activate
-
-# 2. Synchronize dependency requirements
-pip install --upgrade pip
-pip install -r requirements.txt
-
-# 3. Boot application dashboard server
-python -m streamlit run app_dashboard.py
-
-# ===========
-<!-- Containerized Production Deployment: -->
-#==============
-# 1. update .env file with openAI key to run embedding model
-
-# Step 2: Initialize a Local Python Environment (For Ingestion Only)
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-
-# Step 3: Compile the Vector Knowledge Base (The RAG Build)
-python -m src.rag.build_global_kb
-The Result: A fresh production_faiss_index/ folder appears at the absolute root level of their local project directory.
-
-# Step 4: Build the Isolated Docker Capsule
-docker build -t ai_finance_assistant:latest .
-
-# step 5: boot and run the application anywhere
-docker run -d -p 8501:8501 -e OPENAI_API_KEY="sk-proj-..." ai_finance_assistant:latest
-
-
-
-
-
-
-
-
-
-
+1.  **Update .env file with OpenAI key**
+    ```bash
+    OPENAI_API_KEY="sk-proj-..."
+    ```
+2.  **Initialize a Local Python Environment (For Ingestion Only)**
+    ```bash
+    python3 -m venv .venv
+    source .venv/bin/activate
+    pip install -r requirements.txt
+    ```
+3.  **Compile the Vector Knowledge Base (The RAG Build)**
+    ```bash
+    python -m src.rag.build_global_kb
+    ```
+    The Result: A fresh `production_faiss_index/` folder appears at the absolute root level of their local project directory.
+4.  **Build the Isolated Docker Capsule**
+    ```bash
+    docker build -t ai_finance_assistant:latest .
+    ```
+5.  **Boot and run the application anywhere**
+    ```bash
+    docker run -d -p 8501:8501 -e OPENAI_API_KEY="sk-proj-..." ai_finance_assistant:latest
+    ```
